@@ -1,0 +1,5 @@
+# Neither needs its install script: hooks are installed by `prepare`, and only
+# `cf dev` uses workerd, which this static site never runs.
+allowBuilds:
+  lefthook: false
+  workerd: false

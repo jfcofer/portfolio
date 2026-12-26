@@ -1,0 +1,48 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.15.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.18.0",
+      "onFail": "error"
+    }
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.3",
+    "cf": "^1.4.0",
+    "html-validate": "^11.30.0",
+    "knip": "^6.58.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "format": "prettier --write .",
+    "verify": "pnpm run \"/^lint:/\" && pnpm build && pnpm run \"/^test:/\"",
+    "lint:format": "prettier --check .",
+    "lint:types": "astro check",
+    "lint:unused": "knip",
+    "lint:docs": "node scripts/check-docs.ts",
+    "test:html": "html-validate \"dist/**/*.html\"",
+    "test:browser": "playwright test",
+    "check:live": "node scripts/check-live.ts",
+    "deploy": "pnpm verify && cf deploy dist",
+    "prepare": "lefthook install"
+  }
+}

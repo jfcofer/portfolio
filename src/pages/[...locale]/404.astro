@@ -1,0 +1,23 @@
+---
+import { localePaths, path, strings } from "../../i18n/index.ts";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = strings[locale].notFound;
+---
+
+<Page
+  locale={locale}
+  title={t.title}
+  description={t.description}
+  page="404"
+  indexable={false}
+>
+  <h1>{t.title}</h1>
+  <p>{t.description}</p>
+  <p>
+    <a href={path(locale)}>{t.back}</a>
+  </p>
+</Page>

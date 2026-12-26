@@ -1,0 +1,25 @@
+---
+import { localePaths, strings } from "../../i18n/index.ts";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = strings[locale].home;
+---
+
+<Page locale={locale} title={t.title} description={t.description}>
+  <h1>{t.title}</h1>
+  <p>{t.description}</p>
+  <p>{t.status}</p>
+  <ul>
+    <li>
+      <a href="https://github.com/jfcofer">GitHub</a>
+    </li>
+    <li>
+      <a href="https://www.linkedin.com/in/juan-fern%C3%A1ndez-804b16276">
+        LinkedIn
+      </a>
+    </li>
+  </ul>
+</Page>
