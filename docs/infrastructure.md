@@ -17,6 +17,12 @@ Expected values are in `infra/domains.ts`. This page explains how the parts fit 
 `jfcofer.dev` only redirects. Its other subdomains are free for project demos, which keeps
 experiments on a different origin from the site.
 
+## Email
+
+`hello@jfcofer.com` forwards to the owner's mailbox through Cloudflare Email Routing, which manages
+its own DNS records. Nothing sends mail as either domain, so DMARC rejects anyone who tries. Sending
+would need a mail provider, with its SPF and DKIM added first. `jfcofer.dev` accepts no mail.
+
 ## Deploys
 
 Every change to `main` runs `.github/workflows/ci.yml`. It deploys the exact files that passed the

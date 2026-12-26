@@ -7,6 +7,16 @@ const lockedMail = {
   TXT: ["v=spf1 -all"],
 };
 
+/** Cloudflare Email Routing: receives and forwards, never sends. */
+const forwardedMail = {
+  MX: [
+    "47 route3.mx.cloudflare.net.",
+    "8 route2.mx.cloudflare.net.",
+    "91 route1.mx.cloudflare.net.",
+  ],
+  TXT: ["v=spf1 include:_spf.mx.cloudflare.net ~all"],
+};
+
 const everyZone = {
   NS: ["emma.ns.cloudflare.com.", "reese.ns.cloudflare.com."],
   dmarc: "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;",
@@ -15,7 +25,7 @@ const everyZone = {
 };
 
 export const zones = {
-  "jfcofer.com": { ...everyZone, ...lockedMail },
+  "jfcofer.com": { ...everyZone, ...forwardedMail },
   "jfcofer.dev": { ...everyZone, ...lockedMail },
 };
 
