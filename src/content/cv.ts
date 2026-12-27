@@ -90,6 +90,14 @@ export const projects = [
     },
   },
   {
+    name: "SmartStock",
+    story: "software",
+    summary: {
+      en: "A prototype for finding and moving products in a warehouse with QR codes. Finalist in a competition organized by i3lab, at ESPOL.",
+      es: "Un prototipo para encontrar y mover productos en una bodega con códigos QR. Finalista en un concurso organizado por i3lab, en la ESPOL.",
+    },
+  },
+  {
     name: "jfcofer.com",
     story: "software",
     url: "https://github.com/jfcofer/portfolio",

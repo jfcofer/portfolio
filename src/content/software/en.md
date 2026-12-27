@@ -19,4 +19,6 @@ Clients, figures and screenshots are not here. That work belongs to them, so I d
 
 Diapasón, a tuner, comes from my music. Inkwell, a notebook, comes from my teaching. This site is one too, and its code is public.
 
+I was also a finalist in a competition organized by i3lab, at ESPOL. My project was SmartStock, a prototype that helps people find and move products in a warehouse with QR codes.
+
 I work with AI coding agents. I decide what to build and why, and I judge the result where people will use it: Diapasón, for example, with a real guitar and a real phone.
