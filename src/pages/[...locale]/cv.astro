@@ -122,7 +122,7 @@ const name = strings[locale].home.title;
   @media (width >= 40rem), print {
     .entry {
       display: grid;
-      grid-template-columns: var(--when) 1fr;
+      grid-template-columns: var(--when) minmax(0, 1fr);
       gap: var(--space);
       align-items: baseline;
     }

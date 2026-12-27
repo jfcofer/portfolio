@@ -2,6 +2,8 @@
 import { render } from "astro:content";
 import Drawing from "../../components/desk/Drawing.astro";
 import Period from "../../components/Period.astro";
+import Sketchpad from "../../components/play/Sketchpad.astro";
+import Strings from "../../components/play/Strings.astro";
 import StringAtRest from "../../components/strings/StringAtRest.astro";
 import StringInTune from "../../components/strings/StringInTune.astro";
 import StringTurning from "../../components/strings/StringTurning.astro";
@@ -52,6 +54,8 @@ const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
       </div>
       <Drawing of={story} />
     </header>
+    {story === "diapason" && <Strings locale={locale} />}
+    {story === "inkwell" && <Sketchpad locale={locale} />}
     <Content />
     {sketches && (
       <figure>
@@ -112,6 +116,16 @@ const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
 
   .facts {
     color: var(--color-muted);
+  }
+
+  .story-header + :global(.play) {
+    margin-block-start: calc(2 * var(--space));
+  }
+
+  @media (scripting: none) {
+    article :global(.play) {
+      display: none;
+    }
   }
 
   article :global(h2) {

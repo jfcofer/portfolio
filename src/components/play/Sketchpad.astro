@@ -1,0 +1,49 @@
+---
+import { strings, type Locale } from "../../i18n/index.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = strings[Astro.props.locale].sketchpad;
+---
+
+<section class="play" aria-label={t.name}>
+  <svg id="sketchpad" role="img" aria-label={t.name}></svg>
+  <p>
+    {t.hint}{" "}
+    <button type="button" id="sketchpad-clear">
+      {t.clear}
+    </button>
+  </p>
+</section>
+
+<script>
+  import "../../scripts/sketchpad.ts";
+</script>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 18rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.2rem 0.5rem 0.3rem 0.6rem;
+    background: var(--color-paper);
+    fill: var(--color-ink);
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  button {
+    min-height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+</style>
