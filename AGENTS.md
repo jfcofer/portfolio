@@ -19,9 +19,11 @@ The build and the browser tests need Chromium once: `pnpm exec playwright instal
 
 - `src/i18n/index.ts`: languages, URLs and all interface text.
 - `src/content/cv.ts`: every fact about the owner, once.
+- `src/content/stories.ts`: the stories; each has one Markdown file per language beside it.
+- `src/components/desk/`: the desk, one file per drawn object. Replace a file to redraw it.
 - `src/pages/[...locale]/`: one file per page, built once per language.
-- `src/layouts/`, `src/styles/`: the page shell and design tokens.
-- `scripts/render.ts`: makes the CV PDF from its page, after each build.
+- `src/layouts/`, `src/styles/`: the page shell, the design tokens and all motion.
+- `scripts/render.ts`: makes the CV PDF and the link previews from the pages, after each build.
 - `public/`: files served as they are, including the security headers in `public/_headers`.
 - `infra/domains.ts`: how both domains must look from the outside.
 - `cloudflare.config.ts`: the Worker that serves the site.
@@ -43,9 +45,11 @@ The build and the browser tests need Chromium once: `pnpm exec playwright instal
 6. **Never invent facts about the owner.** Dates, jobs, results and quotes come from the owner.
 7. **This repository is public.** No phone numbers, home address, client data or secrets.
 8. **Fix the cause of a failing check.** Do not skip tests, silence rules or use `--no-verify`.
-9. **Ship little JavaScript.** Pages must work without it. The content security policy blocks
-   third-party scripts, styles and fonts; keep it that way.
+9. **JavaScript must earn its place.** Use it only for what CSS cannot do. Pages must work without
+   it, and `tests/site.spec.ts` holds the size budget. The content security policy blocks inline
+   `style` attributes and anything from third parties; keep it that way.
 10. **Accessibility is a requirement:** WCAG 2.2 AA, from 320 px wide, in light and dark.
+    Nothing moves when the visitor asks for reduced motion.
 
 ## Changes
 

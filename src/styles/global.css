@@ -4,9 +4,28 @@
   --color-text: light-dark(#14213a, #e6edf9);
   --color-muted: light-dark(#4b5a75, #a9b8d3);
   /* Blue ballpoint: links and everything drawn. */
-  --color-ink: light-dark(#1b3f94, #b9cdf5);
+  --color-pen: #1b3f94;
+  --color-ink: light-dark(var(--color-pen), #b9cdf5);
+  --color-paper: light-dark(#fff, #1a2944);
+  --color-desk: light-dark(#e6edf6, #14233d);
+  --color-lamp: #ffd166;
+  /* What stands in the lamp's light. */
+  --color-lit: light-dark(#fff3cc, #f7dfa0);
   --measure: 44rem;
   --space: 1rem;
+}
+
+:root[data-light="day"] {
+  color-scheme: only light;
+}
+
+:root[data-light="night"] {
+  color-scheme: only dark;
+}
+
+/* The desk needs more room than text does. */
+:root:has(.desk) {
+  --measure: 70rem;
 }
 
 *,

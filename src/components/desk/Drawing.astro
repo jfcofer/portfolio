@@ -1,0 +1,21 @@
+---
+import type { Story } from "../../content/stories.ts";
+import Guitar from "./Guitar.astro";
+import Laptop from "./Laptop.astro";
+import Notebook from "./Notebook.astro";
+import Sketchbook from "./Sketchbook.astro";
+
+interface Props {
+  of: Story;
+}
+
+const drawings = {
+  diapason: Guitar,
+  itsc: Laptop,
+  inkwell: Sketchbook,
+  espol: Notebook,
+} satisfies Record<Story, unknown>;
+const Object = drawings[Astro.props.of];
+---
+
+<Object />

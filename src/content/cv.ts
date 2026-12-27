@@ -1,5 +1,6 @@
 /** Facts about the owner, each written once. Only the owner supplies or changes them. */
 import type { Locale } from "../i18n/index.ts";
+import type { Story } from "./stories.ts";
 
 type Localized = Record<Locale, string>;
 
@@ -9,6 +10,8 @@ type Month = `${number}-${number}`;
 interface Role {
   title: Localized;
   place: string;
+  /** The story that tells more. */
+  story: Story;
   start: Month;
   /** Leave out while it is current. */
   end?: Month;
@@ -31,6 +34,7 @@ export const roles: Role[] = [
   {
     title: { en: "Software developer", es: "Desarrollador de software" },
     place: "ITSC",
+    story: "itsc",
     start: "2025-02",
     summary: {
       en: "I work on the company's ERP, automate processes with n8n, and build mobile apps with Expo and desktop apps for weighing on the production floor.",
@@ -40,6 +44,7 @@ export const roles: Role[] = [
   {
     title: { en: "Teaching assistant", es: "Ayudante de docencia" },
     place: "ESPOL",
+    story: "espol",
     start: "2024-10",
     summary: {
       en: "I give review classes and tutoring to students who need extra guidance.",
@@ -49,6 +54,7 @@ export const roles: Role[] = [
   {
     title: { en: "Research assistant", es: "Ayudante de investigación" },
     place: "ESPOL",
+    story: "espol",
     start: "2024-05",
     end: "2025-01",
     summary: {
@@ -61,6 +67,7 @@ export const roles: Role[] = [
 export const projects = [
   {
     name: "Diapasón",
+    story: "diapason",
     url: "https://github.com/jfcofer/diapason-tuner-app",
     summary: {
       en: "An instrument tuner and metronome for Android, with the sound engine in Rust and the interface in Flutter. In development.",
@@ -69,12 +76,18 @@ export const projects = [
   },
   {
     name: "Inkwell",
+    story: "inkwell",
     summary: {
       en: "An infinite sketchbook for Linux, for pen and keyboard. Planned.",
       es: "Un cuaderno de dibujo infinito para Linux, para lápiz y teclado. Planificado.",
     },
   },
-] satisfies { name: string; url?: string; summary: Localized }[];
+] satisfies {
+  name: string;
+  story: Story;
+  url?: string;
+  summary: Localized;
+}[];
 
 export const education = {
   title: {

@@ -1,6 +1,8 @@
 ---
 import { Font } from "astro:assets";
+import early from "../scripts/early.js?url&no-inline";
 import "../styles/global.css";
+import "../styles/drawing.css";
 import {
   defaultLocale,
   locales,
@@ -32,10 +34,21 @@ const absolute = (l: Locale) => new URL(path(l, page), Astro.site).href;
     <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
+    <script is:inline src={early}></script>
     <Font cssVariable="--font-body" preload />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {indexable ? (
       <>
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={absolute(locale)} />
+        <meta property="og:locale" content={locale} />
+        <meta
+          property="og:image"
+          content={new URL(`${path(locale, "share")}.png`, Astro.site).href}
+        />
+        <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href={absolute(locale)} />
         {locales.map((l) => (
           <link rel="alternate" hreflang={l} href={absolute(l)} />

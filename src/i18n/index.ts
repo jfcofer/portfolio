@@ -7,7 +7,8 @@ interface Strings {
   switchLanguage: string;
   skipToContent: string;
   homeLink: string;
-  home: { title: string; description: string; status: string };
+  home: { title: string; cross: string; toNight: string; toDay: string };
+  story: { source: string; back: string };
   write: string;
   cv: {
     title: string;
@@ -32,10 +33,11 @@ export const strings: Record<Locale, Strings> = {
     homeLink: "Home",
     home: {
       title: "Juan Francisco Fernández",
-      description: "I build software.",
-      status:
-        "This site is under construction. Until it is ready, find me here:",
+      cross: "A cross in the light of a lamp",
+      toNight: "Switch to night",
+      toDay: "Switch to day",
     },
+    story: { source: "Source code on GitHub", back: "Back to the desk" },
     write: "Write to me",
     cv: {
       title: "CV",
@@ -62,10 +64,11 @@ export const strings: Record<Locale, Strings> = {
     homeLink: "Inicio",
     home: {
       title: "Juan Francisco Fernández",
-      description: "Desarrollo software.",
-      status:
-        "Este sitio está en construcción. Mientras tanto, puedes encontrarme aquí:",
+      cross: "Una cruz a la luz de una lámpara",
+      toNight: "Cambiar a noche",
+      toDay: "Cambiar a día",
     },
+    story: { source: "Código fuente en GitHub", back: "Volver al escritorio" },
     write: "Escríbeme",
     cv: {
       title: "CV",
