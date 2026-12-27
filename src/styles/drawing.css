@@ -1,0 +1,207 @@
+/* How everything drawn looks and moves. The cross has no motion, on purpose. */
+.drawing {
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing .paper {
+  fill: var(--color-paper);
+}
+
+.drawing .lit {
+  fill: var(--color-lit);
+}
+
+/* Lit wood is bright by day and by night, so its ink is always the dark one. */
+.drawing.cross {
+  stroke: var(--color-pen);
+}
+
+.drawing .hatch {
+  stroke-width: 0.9;
+  opacity: 0.6;
+}
+
+.drawing .faint {
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.drawing .string {
+  stroke-width: 0.8;
+}
+
+.drawing .light {
+  stroke: none;
+}
+
+.beam-start,
+.beam-end {
+  stop-color: var(--color-lamp);
+}
+
+.beam-start {
+  stop-opacity: 0.65;
+}
+
+.beam-end {
+  stop-opacity: 0.2;
+}
+
+.drawing .bulb {
+  fill: var(--color-lamp);
+}
+
+.tilt {
+  transform-origin: 100px 470px;
+  transform: rotate(4deg);
+}
+
+.lid {
+  transform-origin: 150px 160px;
+  transform: scaleY(0.88);
+}
+
+.leaf {
+  transform-origin: 150px 108px;
+}
+
+/* An object keeps its identity from the desk to its own page. */
+.guitar {
+  view-transition-name: guitar;
+}
+
+.laptop {
+  view-transition-name: laptop;
+}
+
+.sketchbook {
+  view-transition-name: sketchbook;
+}
+
+.notebook {
+  view-transition-name: notebook;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .lid,
+  .leaf {
+    transition: transform 350ms cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+
+  .object:is(:hover, :focus-visible) {
+    .lid {
+      transform: none;
+    }
+
+    .leaf {
+      transform: scaleX(0.55) skewY(-9deg);
+    }
+
+    .string {
+      animation: tremble 90ms 7 alternate;
+    }
+
+    .string:nth-of-type(even) {
+      animation-duration: 70ms;
+      animation-iteration-count: 9;
+    }
+
+    .doodle {
+      animation: draw 900ms linear;
+    }
+
+    .pen {
+      animation: follow-doodle 900ms linear;
+    }
+  }
+
+  /* The arrival: the light comes on over the cross, then the ink draws the rest. */
+  :root:not([data-arrived]) .desk {
+    .light,
+    .bulb {
+      animation: glow 700ms ease-out backwards;
+    }
+
+    .drawing:not(.cross) path:not(.light, .bulb) {
+      animation: draw 900ms ease-in-out var(--arrives) backwards;
+    }
+
+    .altar {
+      --arrives: 100ms;
+    }
+
+    .diapason,
+    .itsc {
+      --arrives: 450ms;
+    }
+
+    .inkwell,
+    .espol {
+      --arrives: 800ms;
+    }
+  }
+
+  /* Switching the lamp: the new light spreads from it. */
+  :root[data-switching] {
+    .drawing {
+      view-transition-name: none;
+    }
+
+    &::view-transition-old(root) {
+      animation: none;
+    }
+
+    &::view-transition-new(root) {
+      animation: spread 700ms ease-in-out;
+      mix-blend-mode: normal;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    fill-opacity: 0;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tremble {
+  from {
+    transform: translateX(-0.9px);
+  }
+
+  to {
+    transform: translateX(0.9px);
+  }
+}
+
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--lamp-x) var(--lamp-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--lamp-x) var(--lamp-y));
+  }
+}

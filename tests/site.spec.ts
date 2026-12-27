@@ -1,6 +1,9 @@
 import { globSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { stories } from "../src/content/stories.ts";
+import { locales, path } from "../src/i18n/index.ts";
 
 /** Every page of the build, so a new one is tested without being listed. */
 const pages = globSync("**/*.html", { cwd: "dist" }).map(
@@ -54,3 +57,92 @@ for (const page of pages) {
     }
   });
 }
+
+for (const locale of locales) {
+  const home = path(locale);
+
+  test(`${home} works without JavaScript`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const tab = await context.newPage();
+    await tab.goto(home);
+    await expect(tab.getByRole("button")).toHaveCount(0);
+    for (const story of stories) {
+      await tab.locator(`a[href="${path(locale, story)}"]`).click();
+      await expect(tab.locator("h1")).toBeVisible();
+      await tab.goBack();
+    }
+    await context.close();
+  });
+
+  test(`${home} opens every object by keyboard`, async ({
+    page: tab,
+  }, info) => {
+    test.skip(info.project.name === "webkit", "Safari skips links by default");
+    await tab.goto(home);
+    const reached = new Set<string | null>();
+    for (let i = 0; i < 20; i++) {
+      await tab.keyboard.press("Tab");
+      reached.add(
+        await tab.evaluate(
+          () => document.activeElement?.getAttribute("href") ?? null,
+        ),
+      );
+    }
+    for (const page of [...stories, "cv"])
+      expect(reached).toContain(path(locale, page));
+  });
+
+  test(`${home} is still when motion is reduced`, async ({ page: tab }) => {
+    await tab.emulateMedia({ reducedMotion: "reduce" });
+    await tab.goto(home);
+    const moving = () => tab.evaluate(() => document.getAnimations().length);
+    expect(await moving()).toBe(0);
+    for (const story of stories) {
+      await tab.locator(`a.${story}`).hover();
+      expect(await moving()).toBe(0);
+    }
+  });
+}
+
+test("the lamp changes the light and every page remembers it", async ({
+  page: tab,
+}) => {
+  await tab.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  const background = () =>
+    tab.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await tab.goto("/");
+  const day = await background();
+  await tab.getByRole("button").click();
+  const night = await background();
+  expect(night).not.toBe(day);
+  await tab.goto("/es/cv");
+  expect(await background()).toBe(night);
+  await tab.goto("/");
+  await tab.getByRole("button").click();
+  expect(await background()).toBe(day);
+});
+
+test("the home page stays light", async ({ page: tab }) => {
+  const KB = 1024;
+  let total = 0;
+  let scripts = 0;
+  const loaded: Promise<void>[] = [];
+  tab.on("response", (response) => {
+    loaded.push(
+      response.body().then((body) => {
+        const size = gzipSync(body).length;
+        total += size;
+        if (response.request().resourceType() === "script") scripts += size;
+      }),
+    );
+  });
+  await tab.goto("/", { waitUntil: "networkidle" });
+  await Promise.all(loaded);
+  const inline = await tab
+    .locator("script:not([src])")
+    .evaluateAll((els) => els.map((el) => el.textContent).join(""));
+  scripts += gzipSync(inline).length;
+  expect(scripts).toBeLessThan(15 * KB);
+  expect(total).toBeLessThan(200 * KB);
+  console.log(`home: ${total} bytes in total, ${scripts} of script`);
+});

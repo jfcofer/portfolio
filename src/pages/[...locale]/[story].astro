@@ -1,0 +1,146 @@
+---
+import { render } from "astro:content";
+import Drawing from "../../components/desk/Drawing.astro";
+import Period from "../../components/Period.astro";
+import StringAtRest from "../../components/strings/StringAtRest.astro";
+import StringInTune from "../../components/strings/StringInTune.astro";
+import StringTurning from "../../components/strings/StringTurning.astro";
+import { education, projects, roles } from "../../content/cv.ts";
+import { loadStory } from "../../content/load-story.ts";
+import { stories } from "../../content/stories.ts";
+import { localePaths, path, strings } from "../../i18n/index.ts";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = () =>
+  localePaths().flatMap(({ params, props }) =>
+    stories.map((story) => ({
+      params: { ...params, story },
+      props: { ...props, story },
+    })),
+  );
+
+const { locale, story } = Astro.props;
+const t = strings[locale];
+const entry = await loadStory(story, locale);
+const { title, label, description, sketches } = entry.data;
+const { Content } = await render(entry);
+const url = projects.find((project) => project.story === story)?.url;
+const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
+---
+
+<Page locale={locale} title={title} description={description} page={story}>
+  <article>
+    <header class:list={["story-header", story]}>
+      <div>
+        <h1>{title}</h1>
+        <p>{label}</p>
+        <ul class="facts">
+          {story === "espol" && (
+            <li>
+              {education.title[locale]},{" "}
+              <Period locale={locale} {...education} />
+            </li>
+          )}
+          {roles
+            .filter((role) => role.story === story)
+            .map((role) => (
+              <li>
+                {role.title[locale]}, <Period locale={locale} {...role} />
+              </li>
+            ))}
+        </ul>
+      </div>
+      <Drawing of={story} />
+    </header>
+    <Content />
+    {sketches && (
+      <figure>
+        <ol>
+          {sketches.captions.map((caption, i) => {
+            const Sketch = sketchDrawings[i]!;
+            return (
+              <li>
+                <Sketch />
+                {caption}
+              </li>
+            );
+          })}
+        </ol>
+        <figcaption>{sketches.note}</figcaption>
+      </figure>
+    )}
+    <ul class="links">
+      {url && (
+        <li>
+          <a href={url}>{t.story.source}</a>
+        </li>
+      )}
+      <li>
+        <a href={path(locale)}>{t.story.back}</a>
+      </li>
+    </ul>
+  </article>
+</Page>
+
+<style>
+  .story-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: calc(2 * var(--space));
+  }
+
+  .story-header > div {
+    flex: 1 1 16rem;
+  }
+
+  .story-header :global(svg) {
+    width: 17rem;
+  }
+
+  .diapason :global(svg) {
+    width: 9rem;
+  }
+
+  .facts,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts {
+    color: var(--color-muted);
+  }
+
+  article :global(h2) {
+    margin-block: calc(2.5 * var(--space)) 0;
+  }
+
+  figure {
+    margin: calc(3 * var(--space)) 0;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: calc(1.5 * var(--space));
+    line-height: 1.4;
+  }
+
+  ol :global(svg) {
+    display: block;
+    width: 11rem;
+    margin-block-end: var(--space);
+  }
+
+  figcaption {
+    margin-block-start: var(--space);
+    color: var(--color-muted);
+  }
+
+  .links {
+    margin-block: calc(3 * var(--space));
+  }
+</style>

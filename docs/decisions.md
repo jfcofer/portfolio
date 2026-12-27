@@ -18,5 +18,10 @@ every language, so a translation cannot be forgotten. English has no prefix.
 **The CV page is the only source of the PDF (2026-12-27).** `scripts/render.ts` prints `/cv` in each
 language after every build. The PDF is never committed or edited, so the two cannot differ.
 
+**The home page is a drawn desk, and its cross never moves (2026-12-27).** The objects are what defines
+the owner, and faith is at the center: every object answers a touch, the cross stands still, nothing
+covers it and the light falls on it. The objects are SVG and not a 3D scene, which would be slower,
+harder to use on a phone or with a screen reader, and less like something made by hand.
+
 **TypeScript stays on 6 (2026-12-26).** `@astrojs/check` does not support 7. Move when it does, and
 remove the exception in `.github/dependabot.yml`.

@@ -1,0 +1,23 @@
+---
+import { monthName, strings, type Locale } from "../i18n/index.ts";
+
+interface Props {
+  locale: Locale;
+  /** A month such as "2025-02", or a year. */
+  start: string | number;
+  /** Leave both ends out for something current. */
+  end?: string;
+  expectedEnd?: number;
+}
+
+const { locale, start, end, expectedEnd } = Astro.props;
+const t = strings[locale].cv;
+const show = (when: string | number) =>
+  typeof when === "number" ? when : monthName(locale, when);
+---
+
+<time datetime={String(start)}>{show(start)}</time>
+{" – "}
+{end && <time datetime={end}>{show(end)}</time>}
+{expectedEnd && `${expectedEnd} (${t.expected})`}
+{!end && !expectedEnd && t.present}
