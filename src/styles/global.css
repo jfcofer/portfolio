@@ -112,7 +112,7 @@ nav a[aria-current] {
 
 @page {
   size: A4;
-  margin: 16mm 18mm;
+  margin: 13mm 18mm;
 }
 
 @media print {

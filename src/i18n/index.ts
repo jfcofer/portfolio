@@ -26,6 +26,7 @@ interface Strings {
     download: string;
     experience: string;
     projects: string;
+    competitions: string;
     education: string;
     tools: string;
     present: string;
@@ -67,6 +68,7 @@ export const strings: Record<Locale, Strings> = {
       download: "Download as PDF",
       experience: "Experience",
       projects: "Projects",
+      competitions: "Competitions",
       education: "Education",
       tools: "Tools I use",
       present: "today",
@@ -109,6 +111,7 @@ export const strings: Record<Locale, Strings> = {
       download: "Descargar en PDF",
       experience: "Experiencia",
       projects: "Proyectos",
+      competitions: "Concursos",
       education: "Educación",
       tools: "Herramientas que uso",
       present: "hoy",

@@ -89,29 +89,35 @@ export const projects = [
       es: "Un cuaderno sin fin para Linux, para enseñar, anotar ideas y dibujar. Planificado.",
     },
   },
-  {
-    name: "SmartStock",
-    story: "software",
-    summary: {
-      en: "A prototype for finding and moving products in a warehouse with QR codes. Finalist in a competition organized by i3lab, at ESPOL.",
-      es: "Un prototipo para encontrar y mover productos en una bodega con códigos QR. Finalista en un concurso organizado por i3lab, en la ESPOL.",
-    },
-  },
-  {
-    name: "jfcofer.com",
-    story: "software",
-    url: "https://github.com/jfcofer/portfolio",
-    summary: {
-      en: "This site: static, drawn in vectors and usable without JavaScript.",
-      es: "Este sitio: estático, dibujado en vectores y utilizable sin JavaScript.",
-    },
-  },
 ] satisfies {
   name: string;
   story: Story;
   url?: string;
   summary: Localized;
 }[];
+
+export const competitions: {
+  name: string;
+  date: Month;
+  summary: Localized;
+}[] = [
+  {
+    name: "Bodega sin Fronteras",
+    date: "2026-02",
+    summary: {
+      en: "Finalist with the team MotoTrack, in a challenge by i3lab (ESPOL) and Massline. We proposed SmartStock, an app to find and move products in a warehouse.",
+      es: "Finalista con el equipo MotoTrack, en un desafío de i3lab (ESPOL) y Massline. Propusimos SmartStock, una aplicación para encontrar y mover productos en una bodega.",
+    },
+  },
+  {
+    name: "INNOVAiLAB",
+    date: "2026-01",
+    summary: {
+      en: "Finalist in the hackathon between universities held at UNEMI, on artificial intelligence.",
+      es: "Finalista del hackatón interuniversitario realizado en la UNEMI, sobre inteligencia artificial.",
+    },
+  },
+];
 
 export const education = {
   title: {
