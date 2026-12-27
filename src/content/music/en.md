@@ -14,7 +14,7 @@ I have played the guitar since I was 12, and I play it a lot. I also sing a bit.
 
 ## Tierra Santa, my community
 
-I am part of a Christian community called Tierra Santa, and I do two things there. I lead one of its groups, and I play in the music ministry. With the ministry I have played at concerts and at large prayer gatherings.
+I am part of a Christian community called Tierra Santa, and I do two things there. I lead a group of university students, and I play in the music ministry. With the ministry I have played at concerts and at large prayer gatherings.
 
 ## Diapasón, the tuner
 

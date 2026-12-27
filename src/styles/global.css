@@ -132,6 +132,10 @@ nav a[aria-current] {
     margin-block-start: 0;
   }
 
+  h2 {
+    break-after: avoid;
+  }
+
   h3 {
     font-size: 1em;
   }

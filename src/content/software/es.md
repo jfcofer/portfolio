@@ -19,7 +19,7 @@ Aquí no hay clientes, cifras ni capturas de pantalla. Ese trabajo les pertenece
 
 Con el equipo MotoTrack fui [finalista de Bodega sin Fronteras](https://www.espol.edu.ec/en/noticias/cinco-grupos-estudiantes-espol-finalistas-desafio-bodegas-fronteras), un desafío de innovación organizado por i3lab, en la ESPOL, con la empresa Massline. Propusimos [SmartStock](https://github.com/jfcofer/massline-demo), una aplicación para encontrar y mover productos en una bodega con códigos QR.
 
-También fui finalista de INNOVAiLAB, el hackatón interuniversitario realizado en la UNEMI, donde los equipos tuvieron tres días para crear algo con inteligencia artificial.
+También fui finalista, en equipo, de INNOVAiLAB, el hackatón interuniversitario realizado en la UNEMI. En tres días creamos una forma de seguir la salud del corazón: dispositivos conectados al cuerpo, con una aplicación.
 
 ## Por mi cuenta
 

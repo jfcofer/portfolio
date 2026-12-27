@@ -113,8 +113,8 @@ export const competitions: {
     name: "INNOVAiLAB",
     date: "2026-01",
     summary: {
-      en: "Finalist in the hackathon between universities held at UNEMI, on artificial intelligence.",
-      es: "Finalista del hackatón interuniversitario realizado en la UNEMI, sobre inteligencia artificial.",
+      en: "Finalist, with a team, in the hackathon between universities at UNEMI. We built devices connected to the body and an app to keep track of heart health.",
+      es: "Finalista, en equipo, del hackatón interuniversitario en la UNEMI, con dispositivos conectados al cuerpo y una app para seguir la salud del corazón.",
     },
   },
 ];
