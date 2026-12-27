@@ -1,8 +1,10 @@
 ---
 title: Teaching
-label: And ideas that need paper
+label: Listening more than speaking
 description: How Juan Francisco Fernández teaches discrete mathematics and artificial intelligence, and why he wants to build his own notebook.
 ---
+
+I think teaching is about listening more than speaking. What moves me is the feeling of helping someone who did not understand, until you finally get to them.
 
 I am a teaching assistant at ESPOL. For my first two years I taught discrete mathematics. This semester it is artificial intelligence. I give review classes and tutoring to students who need extra guidance.
 

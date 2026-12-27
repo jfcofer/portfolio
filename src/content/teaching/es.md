@@ -1,8 +1,10 @@
 ---
 title: Enseñar
-label: Y pensar en papel
+label: Escuchar más que hablar
 description: Cómo Juan Francisco Fernández enseña matemáticas discretas e inteligencia artificial, y por qué quiere crear su propio cuaderno.
 ---
+
+Creo que enseñar es escuchar más que hablar. Lo que me mueve es esa sensación de ayudar a alguien que no entendía, hasta que por fin llegas a esa persona.
 
 Soy ayudante de docencia en la ESPOL. Durante mis primeros dos años enseñé matemáticas discretas. Este semestre es inteligencia artificial. Doy clases de refuerzo y tutorías a estudiantes que necesitan orientación adicional.
 

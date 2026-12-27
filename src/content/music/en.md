@@ -1,7 +1,7 @@
 ---
 title: Music
-label: Music school, church and a tuner
-description: Juan Francisco Fernández's music, from the music school of his teenage years to church and the tuner he is building.
+label: Guitar and community
+description: Juan Francisco Fernández's music, from his first guitar years to his Christian community and the tuner he is building.
 sketches:
   note: Illustrations of the idea, not screenshots.
   captions:
@@ -10,11 +10,11 @@ sketches:
     - In tune, everything stands still.
 ---
 
-As a teenager I studied at a music school.
+I have played the guitar since I was 12, and I play it a lot. I also sing a bit. As a teenager I studied at a music school.
 
-## At church
+## Tierra Santa, my community
 
-Today I help with the music at church.
+I am part of a Christian community called Tierra Santa, and I do two things there. I lead one of its groups, and I play in the music ministry. With the ministry I have played at concerts and at large prayer gatherings.
 
 ## Diapasón, the tuner
 
