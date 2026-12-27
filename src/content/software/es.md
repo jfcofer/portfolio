@@ -19,4 +19,6 @@ Aquí no hay clientes, cifras ni capturas de pantalla. Ese trabajo les pertenece
 
 Diapasón, un afinador, viene de mi música. Inkwell, un cuaderno, viene de enseñar. Este sitio también es uno, y su código es público.
 
+También fui finalista en un concurso organizado por i3lab, en la ESPOL. Mi proyecto fue SmartStock, un prototipo que ayuda a encontrar y mover productos en una bodega con códigos QR.
+
 Trabajo con agentes de programación de IA. Yo decido qué crear y por qué, y juzgo el resultado donde la gente lo va a usar: Diapasón, por ejemplo, con una guitarra real y un teléfono real.
