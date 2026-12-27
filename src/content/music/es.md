@@ -14,7 +14,7 @@ Toco la guitarra desde los 12 años, y la toco mucho. También canto un poco. En
 
 ## Tierra Santa, mi comunidad
 
-Soy parte de una comunidad cristiana llamada Tierra Santa, y allí hago dos cosas. Lidero uno de sus grupos y toco en el ministerio de música. Con el ministerio he tocado en conciertos y en encuentros masivos de oración.
+Soy parte de una comunidad cristiana llamada Tierra Santa, y allí hago dos cosas. Lidero un grupo de universitarios y toco en el ministerio de música. Con el ministerio he tocado en conciertos y en encuentros masivos de oración.
 
 ## Diapasón, el afinador
 

@@ -19,7 +19,7 @@ Clients, figures and screenshots are not here. That work belongs to them, so I d
 
 With the team MotoTrack I was [a finalist in Bodega sin Fronteras](https://www.espol.edu.ec/en/noticias/cinco-grupos-estudiantes-espol-finalistas-desafio-bodegas-fronteras), an innovation challenge organized by i3lab, at ESPOL, with the company Massline. We proposed [SmartStock](https://github.com/jfcofer/massline-demo), an app to find and move products in a warehouse with QR codes.
 
-I was also a finalist in INNOVAiLAB, the hackathon between universities held at UNEMI, where teams had three days to build something with artificial intelligence.
+I was also a finalist, as part of a team, in INNOVAiLAB, the hackathon between universities held at UNEMI. In three days we built a way to keep track of heart health: devices connected to the body, with an app.
 
 ## On my own
 
