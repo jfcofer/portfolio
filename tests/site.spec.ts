@@ -69,6 +69,7 @@ for (const locale of locales) {
     for (const story of stories) {
       await tab.locator(`a[href="${path(locale, story)}"]`).click();
       await expect(tab.locator("h1")).toBeVisible();
+      await expect(tab.getByRole("button")).toHaveCount(0);
       await tab.goBack();
     }
     await context.close();
@@ -120,6 +121,38 @@ test("the lamp changes the light and every page remembers it", async ({
   await tab.goto("/");
   await tab.getByRole("button").click();
   expect(await background()).toBe(day);
+});
+
+test("a string swings when struck and comes to rest", async ({ page: tab }) => {
+  await tab.goto("/diapason");
+  const string = tab.getByRole("button", { name: "string 6" });
+  const line = string.locator("path");
+  const rest = await line.getAttribute("d");
+  for (const strike of [
+    () => string.click(),
+    async () => {
+      await string.focus();
+      await tab.keyboard.press("Enter");
+    },
+  ]) {
+    await strike();
+    await expect(line).not.toHaveAttribute("d", rest!);
+    await expect(line).toHaveAttribute("d", "M24 0Q24.0 100 24 200");
+  }
+});
+
+test("the sketchpad takes a line and clears it", async ({ page: tab }) => {
+  await tab.goto("/inkwell");
+  const pad = tab.locator("#sketchpad");
+  await pad.scrollIntoViewIfNeeded();
+  const box = (await pad.boundingBox())!;
+  await tab.mouse.move(box.x + 40, box.y + 40);
+  await tab.mouse.down();
+  await tab.mouse.move(box.x + 160, box.y + 120, { steps: 12 });
+  await tab.mouse.up();
+  await expect(pad.locator("path")).toHaveCount(1);
+  await tab.getByRole("button", { name: "Clear" }).click();
+  await expect(pad.locator("path")).toHaveCount(0);
 });
 
 test("the home page stays light", async ({ page: tab }) => {

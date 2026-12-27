@@ -9,6 +9,14 @@ interface Strings {
   homeLink: string;
   home: { title: string; cross: string; toNight: string; toDay: string };
   story: { source: string; back: string };
+  strings: {
+    name: string;
+    /** From the lowest string to the highest. */
+    notes: [string, string, string, string, string, string];
+    string: string;
+    hint: string;
+  };
+  sketchpad: { name: string; hint: string; clear: string };
   write: string;
   cv: {
     title: string;
@@ -38,6 +46,17 @@ export const strings: Record<Locale, Strings> = {
       toDay: "Switch to day",
     },
     story: { source: "Source code on GitHub", back: "Back to the desk" },
+    strings: {
+      name: "Guitar strings",
+      notes: ["E", "A", "D", "G", "B", "E"],
+      string: "string",
+      hint: "Pluck them. They stay silent until I record my guitar.",
+    },
+    sketchpad: {
+      name: "A page to draw on",
+      hint: "This page is yours: draw on it. Nothing is saved or sent.",
+      clear: "Clear the page",
+    },
     write: "Write to me",
     cv: {
       title: "CV",
@@ -69,6 +88,17 @@ export const strings: Record<Locale, Strings> = {
       toDay: "Cambiar a día",
     },
     story: { source: "Código fuente en GitHub", back: "Volver al escritorio" },
+    strings: {
+      name: "Cuerdas de guitarra",
+      notes: ["Mi", "La", "Re", "Sol", "Si", "Mi"],
+      string: "cuerda",
+      hint: "Púlsalas. Estarán en silencio hasta que grabe mi guitarra.",
+    },
+    sketchpad: {
+      name: "Una página para dibujar",
+      hint: "Esta página es tuya: dibuja. Nada se guarda ni se envía.",
+      clear: "Limpiar la página",
+    },
     write: "Escríbeme",
     cv: {
       title: "CV",

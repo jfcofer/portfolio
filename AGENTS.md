@@ -21,6 +21,7 @@ The build and the browser tests need Chromium once: `pnpm exec playwright instal
 - `src/content/cv.ts`: every fact about the owner, once.
 - `src/content/stories.ts`: the stories; each has one Markdown file per language beside it.
 - `src/components/desk/`: the desk, one file per drawn object. Replace a file to redraw it.
+- `src/components/play/`, `src/scripts/`: what visitors can play with, and all browser code.
 - `src/pages/[...locale]/`: one file per page, built once per language.
 - `src/layouts/`, `src/styles/`: the page shell, the design tokens and all motion.
 - `scripts/render.ts`: makes the CV PDF and the link previews from the pages, after each build.

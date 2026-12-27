@@ -1,0 +1,65 @@
+---
+import { strings, type Locale } from "../../i18n/index.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = strings[Astro.props.locale].strings;
+---
+
+<section class="play" aria-label={t.name}>
+  <div id="strings">
+    {t.notes.map((note, i) => (
+      <button type="button" aria-label={`${note}, ${t.string} ${6 - i}`}>
+        <svg
+          class="drawing"
+          viewBox="0 0 48 200"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M24 0Q24 100 24 200" stroke-width={2.8 - i * 0.36} />
+        </svg>
+        {note}
+      </button>
+    ))}
+  </div>
+  <p>{t.hint}</p>
+</section>
+
+<script>
+  import "../../scripts/strings.ts";
+</script>
+
+<style>
+  #strings {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 26rem;
+    border-block: 0.35rem solid var(--color-ink);
+    /* Up and down scrolls the page; across strums. */
+    touch-action: pan-y;
+  }
+
+  button {
+    padding: 0 0 0.35rem;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    pointer-events: none;
+  }
+
+  /* The way to answer when the visitor asks for no motion. */
+  .struck path {
+    stroke-width: 5;
+  }
+</style>
