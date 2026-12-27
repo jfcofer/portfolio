@@ -27,8 +27,8 @@ export const profiles = {
 
 /** For the desk: the whole person. */
 export const introduction: Localized = {
-  en: "I study computer science in Guayaquil, teach what I have learned, help with the music at church and build software for the people who have to use it.",
-  es: "Estudio Ciencias de la Computación en Guayaquil, enseño lo que he aprendido, ayudo con la música en la iglesia y hago software para quienes tienen que usarlo.",
+  en: "I study computer science in Guayaquil, play the guitar in my Christian community, teach by listening and build software for the people who have to use it.",
+  es: "Estudio Ciencias de la Computación en Guayaquil, toco la guitarra en mi comunidad cristiana, enseño escuchando y hago software para quienes tienen que usarlo.",
 };
 
 /** For the CV: the work. */

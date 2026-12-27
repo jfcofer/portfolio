@@ -1,7 +1,7 @@
 ---
 title: Música
-label: Escuela, iglesia y un afinador
-description: La música de Juan Francisco Fernández, desde la escuela de música de su adolescencia hasta la iglesia y el afinador que está creando.
+label: Guitarra y comunidad
+description: La música de Juan Francisco Fernández, desde sus primeros años con la guitarra hasta su comunidad cristiana y el afinador que está creando.
 sketches:
   note: Ilustraciones de la idea, no capturas de pantalla.
   captions:
@@ -10,11 +10,11 @@ sketches:
     - Afinada, todo se queda quieto.
 ---
 
-En mi adolescencia estudié en una escuela de música.
+Toco la guitarra desde los 12 años, y la toco mucho. También canto un poco. En mi adolescencia estudié en una escuela de música.
 
-## En la iglesia
+## Tierra Santa, mi comunidad
 
-Hoy ayudo con la música en la iglesia.
+Soy parte de una comunidad cristiana llamada Tierra Santa, y allí hago dos cosas. Lidero uno de sus grupos y toco en el ministerio de música. Con el ministerio he tocado en conciertos y en encuentros masivos de oración.
 
 ## Diapasón, el afinador
 
