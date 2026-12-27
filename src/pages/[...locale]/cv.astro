@@ -1,0 +1,162 @@
+---
+import {
+  education,
+  email,
+  profiles,
+  projects,
+  roles,
+  summary,
+  tools,
+} from "../../content/cv.ts";
+import { localePaths, monthName, path, strings } from "../../i18n/index.ts";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = strings[locale].cv;
+const name = strings[locale].home.title;
+---
+
+<Page locale={locale} title={t.title} description={t.description} page="cv">
+  <article class="cv">
+    <header>
+      <h1>{name}</h1>
+      <p>{summary[locale]}</p>
+      <ul class="links">
+        <li>
+          <a href={`mailto:${email}`}>{email}</a>
+        </li>
+        <li class="print-only">
+          <a href={path(locale)}>{Astro.site?.host}</a>
+        </li>
+        {Object.entries(profiles).map(([label, url]) => (
+          <li>
+            <a href={url}>{label}</a>
+          </li>
+        ))}
+        <li class="screen-only">
+          <a href={`${path(locale, "cv")}.pdf`} download={`${name} - CV.pdf`}>
+            {t.download}
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">{t.experience}</h2>
+      {roles.map((role) => (
+        <div class="entry">
+          <p class="when">
+            <time datetime={role.start}>{monthName(locale, role.start)}</time>
+            {" – "}
+            {role.end ? (
+              <time datetime={role.end}>{monthName(locale, role.end)}</time>
+            ) : (
+              t.present
+            )}
+          </p>
+          <div>
+            <h3>
+              {role.title[locale]}, {role.place}
+            </h3>
+            <p>{role.summary[locale]}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">{t.projects}</h2>
+      {projects.map((project) => (
+        <div class="entry">
+          <h3>
+            {project.url ? (
+              <a href={project.url}>{project.name}</a>
+            ) : (
+              project.name
+            )}
+          </h3>
+          <p>{project.summary[locale]}</p>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">{t.education}</h2>
+      <div class="entry">
+        <p class="when">
+          {education.start} – {education.expectedEnd} ({t.expected})
+        </p>
+        <div>
+          <h3>{education.title[locale]}</h3>
+          <p>{education.place}</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tools">
+      <h2 id="tools">{t.tools}</h2>
+      <p>{tools.join(", ")}</p>
+    </section>
+  </article>
+</Page>
+
+<style>
+  .cv {
+    --when: 11rem;
+  }
+
+  section {
+    margin-block-start: calc(3 * var(--space));
+  }
+
+  .entry {
+    margin-block-start: calc(1.5 * var(--space));
+  }
+
+  .entry p,
+  .entry h3 {
+    margin: 0;
+  }
+
+  .when {
+    color: var(--color-muted);
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  @media (width >= 40rem), print {
+    .entry {
+      display: grid;
+      grid-template-columns: var(--when) 1fr;
+      gap: var(--space);
+      align-items: baseline;
+    }
+  }
+
+  @media print {
+    .cv {
+      --when: 9.5rem;
+    }
+
+    section {
+      margin-block-start: calc(1.5 * var(--space));
+    }
+
+    .entry {
+      break-inside: avoid;
+      margin-block-start: calc(0.75 * var(--space));
+    }
+
+    .print-only {
+      display: list-item;
+    }
+
+    .screen-only {
+      display: none;
+    }
+  }
+</style>

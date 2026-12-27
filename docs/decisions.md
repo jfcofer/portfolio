@@ -15,5 +15,8 @@ adapter. `cf build` produces no deployable output for a static Astro site; `cf d
 **One route per page for all languages (2026-12-26).** `src/pages/[...locale]/` builds every page in
 every language, so a translation cannot be forgotten. English has no prefix.
 
+**The CV page is the only source of the PDF (2026-12-27).** `scripts/render.ts` prints `/cv` in each
+language after every build. The PDF is never committed or edited, so the two cannot differ.
+
 **TypeScript stays on 6 (2026-12-26).** `@astrojs/check` does not support 7. Move when it does, and
 remove the exception in `.github/dependabot.yml`.

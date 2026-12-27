@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 import {
   defaultLocale,
@@ -31,6 +32,7 @@ const absolute = (l: Locale) => new URL(path(l, page), Astro.site).href;
     <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
+    <Font cssVariable="--font-body" preload />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {indexable ? (
       <>
@@ -52,7 +54,8 @@ const absolute = (l: Locale) => new URL(path(l, page), Astro.site).href;
     <a class="skip-link" href="#content">
       {t.skipToContent}
     </a>
-    <header>
+    <header class="site-header">
+      {page !== "" && <a href={path(locale)}>{t.homeLink}</a>}
       <nav aria-label={t.switchLanguage}>
         <ul>
           {locales.map((l) => (

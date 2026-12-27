@@ -1,5 +1,6 @@
 ---
-import { localePaths, strings } from "../../i18n/index.ts";
+import { email, profiles } from "../../content/cv.ts";
+import { localePaths, path, strings } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 
 export const getStaticPaths = localePaths;
@@ -14,12 +15,15 @@ const t = strings[locale].home;
   <p>{t.status}</p>
   <ul>
     <li>
-      <a href="https://github.com/jfcofer">GitHub</a>
+      <a href={path(locale, "cv")}>{strings[locale].cv.title}</a>
     </li>
     <li>
-      <a href="https://www.linkedin.com/in/juan-fern%C3%A1ndez-804b16276">
-        LinkedIn
-      </a>
+      <a href={`mailto:${email}`}>{strings[locale].write}</a>
     </li>
+    {Object.entries(profiles).map(([name, url]) => (
+      <li>
+        <a href={url}>{name}</a>
+      </li>
+    ))}
   </ul>
 </Page>

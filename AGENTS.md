@@ -13,13 +13,15 @@ This is the only instruction file, for every AI agent. Do not add one for a spec
 | `pnpm format`     | Fix formatting                                                    |
 | `pnpm check:live` | Compare the real domains with `infra/domains.ts`; changes nothing |
 
-The browser tests need Chromium once: `pnpm exec playwright install chromium`.
+The build and the browser tests need Chromium once: `pnpm exec playwright install chromium`.
 
 ## Map
 
 - `src/i18n/index.ts`: languages, URLs and all interface text.
+- `src/content/cv.ts`: every fact about the owner, once.
 - `src/pages/[...locale]/`: one file per page, built once per language.
 - `src/layouts/`, `src/styles/`: the page shell and design tokens.
+- `scripts/render.ts`: makes the CV PDF from its page, after each build.
 - `public/`: files served as they are, including the security headers in `public/_headers`.
 - `infra/domains.ts`: how both domains must look from the outside.
 - `cloudflare.config.ts`: the Worker that serves the site.
