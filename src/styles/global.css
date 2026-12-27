@@ -1,10 +1,11 @@
 :root {
   color-scheme: light dark;
-  --color-bg: light-dark(#fdfdfc, #141413);
-  --color-text: light-dark(#1c1c1a, #ecebe6);
-  --color-link: light-dark(#0b57a4, #8ec5ff);
-  --font-body: system-ui, sans-serif;
-  --measure: 38rem;
+  --color-bg: light-dark(#f6f9fc, #0f1b30);
+  --color-text: light-dark(#14213a, #e6edf9);
+  --color-muted: light-dark(#4b5a75, #a9b8d3);
+  /* Blue ballpoint: links and everything drawn. */
+  --color-ink: light-dark(#1b3f94, #b9cdf5);
+  --measure: 44rem;
   --space: 1rem;
 }
 
@@ -23,13 +24,35 @@ body {
   font: 1.125rem/1.6 var(--font-body);
 }
 
-h1 {
+h1,
+h2,
+h3 {
   line-height: 1.2;
   text-wrap: balance;
 }
 
+h1 {
+  margin-block: calc(2 * var(--space)) var(--space);
+  font-size: clamp(2rem, 1.4rem + 3vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 a {
-  color: var(--color-link);
+  color: var(--color-ink);
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
@@ -37,9 +60,21 @@ a {
   outline-offset: 2px;
 }
 
-nav ul {
+.site-header {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space);
+}
+
+.site-header nav {
+  margin-inline-start: auto;
+}
+
+.site-header ul,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem calc(1.25 * var(--space));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -53,4 +88,36 @@ nav a[aria-current] {
 .skip-link:not(:focus) {
   position: absolute;
   clip-path: inset(50%);
+}
+
+@page {
+  size: A4;
+  margin: 16mm 18mm;
+}
+
+@media print {
+  :root {
+    color-scheme: only light;
+    --color-bg: #fff;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  h1 {
+    margin-block-start: 0;
+  }
+
+  h3 {
+    font-size: 1em;
+  }
+
+  .site-header,
+  .skip-link {
+    display: none;
+  }
 }

@@ -1,8 +1,11 @@
+import { globSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { locales, path } from "../src/i18n/index.ts";
 
-const pages = locales.flatMap((locale) => [path(locale), path(locale, "404")]);
+/** Every page of the build, so a new one is tested without being listed. */
+const pages = globSync("**/*.html", { cwd: "dist" }).map(
+  (file) => `/${file.replace(/(^index)?\.html$/, "")}`,
+);
 
 for (const page of pages) {
   for (const colorScheme of ["light", "dark"] as const) {
