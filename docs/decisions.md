@@ -18,8 +18,9 @@ every language, so a translation cannot be forgotten. English has no prefix.
 **The CV page is the only source of the PDF (2026-12-27).** `scripts/render.ts` prints `/cv` in each
 language after every build. The PDF is never committed or edited, so the two cannot differ.
 
-**The home page is a drawn desk, and its cross never moves (2026-12-27).** The objects are what defines
-the owner, and faith is at the center: every object answers a touch, the cross stands still, nothing
+**The home page is a drawn desk, and its cross never moves (2026-12-27).** Each object
+is a part of the owner's life, such as music or teaching, and the projects are told inside it. Faith
+is at the center: every object answers a touch, the cross stands still, nothing
 covers it and the light falls on it. The objects are SVG and not a 3D scene, which would be slower,
 harder to use on a phone or with a screen reader, and less like something made by hand.
 

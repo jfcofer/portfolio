@@ -35,6 +35,10 @@
   stroke-width: 0.8;
 }
 
+.drawing .node {
+  fill: var(--color-ink);
+}
+
 .drawing .light {
   stroke: none;
 }
@@ -66,8 +70,8 @@
   transform: scaleY(0.88);
 }
 
-.leaf {
-  transform-origin: 150px 108px;
+.thesis {
+  transform-origin: 240px 82px;
 }
 
 /* An object keeps its identity from the desk to its own page. */
@@ -79,12 +83,12 @@
   view-transition-name: laptop;
 }
 
-.sketchbook {
-  view-transition-name: sketchbook;
-}
-
 .notebook {
   view-transition-name: notebook;
+}
+
+.books {
+  view-transition-name: books;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -93,7 +97,7 @@
   }
 
   .lid,
-  .leaf {
+  .thesis {
     transition: transform 350ms cubic-bezier(0.3, 1.3, 0.5, 1);
   }
 
@@ -102,8 +106,8 @@
       transform: none;
     }
 
-    .leaf {
-      transform: scaleX(0.55) skewY(-9deg);
+    .thesis {
+      transform: translateY(-7px) rotate(-3deg);
     }
 
     .string {
@@ -116,22 +120,23 @@
     }
 
     .doodle {
-      animation: draw 900ms linear;
+      animation: draw 1600ms linear;
     }
 
     .pen {
-      animation: follow-doodle 900ms linear;
+      animation: follow-doodle 1600ms linear;
     }
   }
 
-  /* The arrival: the light comes on over the cross, then the ink draws the rest. */
-  :root:not([data-arrived]) .desk {
+  /* The arrival: the light comes on over the cross, then the ink draws the rest.
+     `:where` keeps it weaker than the answers to a touch above. */
+  :where(:root:not([data-arrived]) .desk) {
     .light,
     .bulb {
       animation: glow 700ms ease-out backwards;
     }
 
-    .drawing:not(.cross) path:not(.light, .bulb) {
+    path:where(:not(.cross *, .light, .bulb)) {
       animation: draw 900ms ease-in-out var(--arrives) backwards;
     }
 
@@ -139,13 +144,13 @@
       --arrives: 100ms;
     }
 
-    .diapason,
-    .itsc {
+    .music,
+    .software {
       --arrives: 450ms;
     }
 
-    .inkwell,
-    .espol {
+    .teaching,
+    .studies {
       --arrives: 800ms;
     }
   }

@@ -9,15 +9,15 @@ import StringInTune from "../../components/strings/StringInTune.astro";
 import StringTurning from "../../components/strings/StringTurning.astro";
 import { education, projects, roles } from "../../content/cv.ts";
 import { loadStory } from "../../content/load-story.ts";
-import { stories } from "../../content/stories.ts";
+import { storyNames, stories } from "../../content/stories.ts";
 import { localePaths, path, strings } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 
 export const getStaticPaths = () =>
   localePaths().flatMap(({ params, props }) =>
-    stories.map((story) => ({
-      params: { ...params, story },
-      props: { ...props, story },
+    storyNames.map((name) => ({
+      params: { ...params, story: stories[name][props.locale] },
+      props: { ...props, story: name },
     })),
   );
 
@@ -26,7 +26,9 @@ const t = strings[locale];
 const entry = await loadStory(story, locale);
 const { title, label, description, sketches } = entry.data;
 const { Content } = await render(entry);
-const url = projects.find((project) => project.story === story)?.url;
+const sources = projects.filter(
+  (project) => project.story === story && project.url,
+);
 const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
 ---
 
@@ -37,7 +39,7 @@ const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
         <h1>{title}</h1>
         <p>{label}</p>
         <ul class="facts">
-          {story === "espol" && (
+          {story === "studies" && (
             <li>
               {education.title[locale]},{" "}
               <Period locale={locale} {...education} />
@@ -54,8 +56,8 @@ const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
       </div>
       <Drawing of={story} />
     </header>
-    {story === "diapason" && <Strings locale={locale} />}
-    {story === "inkwell" && <Sketchpad locale={locale} />}
+    {story === "music" && <Strings locale={locale} />}
+    {story === "teaching" && <Sketchpad locale={locale} />}
     <Content />
     {sketches && (
       <figure>
@@ -74,11 +76,13 @@ const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
       </figure>
     )}
     <ul class="links">
-      {url && (
+      {sources.map(({ name, url }) => (
         <li>
-          <a href={url}>{t.story.source}</a>
+          <a href={url}>
+            {name}, {t.story.source}
+          </a>
         </li>
-      )}
+      ))}
       <li>
         <a href={path(locale)}>{t.story.back}</a>
       </li>
@@ -103,7 +107,7 @@ const sketchDrawings = [StringAtRest, StringTurning, StringInTune];
     width: 17rem;
   }
 
-  .diapason :global(svg) {
+  .music :global(svg) {
     width: 9rem;
   }
 

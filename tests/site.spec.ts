@@ -2,7 +2,7 @@ import { globSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { stories } from "../src/content/stories.ts";
+import { storyNames } from "../src/content/stories.ts";
 import { locales, path } from "../src/i18n/index.ts";
 
 /** Every page of the build, so a new one is tested without being listed. */
@@ -66,7 +66,7 @@ for (const locale of locales) {
     const tab = await context.newPage();
     await tab.goto(home);
     await expect(tab.getByRole("button")).toHaveCount(0);
-    for (const story of stories) {
+    for (const story of storyNames) {
       await tab.locator(`a[href="${path(locale, story)}"]`).click();
       await expect(tab.locator("h1")).toBeVisible();
       await expect(tab.getByRole("button")).toHaveCount(0);
@@ -89,7 +89,7 @@ for (const locale of locales) {
         ),
       );
     }
-    for (const page of [...stories, "cv"])
+    for (const page of [...storyNames, "cv"])
       expect(reached).toContain(path(locale, page));
   });
 
@@ -98,7 +98,7 @@ for (const locale of locales) {
     await tab.goto(home);
     const moving = () => tab.evaluate(() => document.getAnimations().length);
     expect(await moving()).toBe(0);
-    for (const story of stories) {
+    for (const story of storyNames) {
       await tab.locator(`a.${story}`).hover();
       expect(await moving()).toBe(0);
     }
@@ -123,8 +123,24 @@ test("the lamp changes the light and every page remembers it", async ({
   expect(await background()).toBe(day);
 });
 
+test("the pen draws when the notebook is touched, on a first visit", async ({
+  page: tab,
+}) => {
+  await tab.goto("/");
+  await expect(tab.locator("html")).toHaveAttribute("data-arrived", "");
+  await tab.locator("a.teaching").hover();
+  const moving = await tab.evaluate(() =>
+    document
+      .getAnimations()
+      .map(({ effect }) =>
+        (effect as KeyframeEffect).target?.getAttribute("class"),
+      ),
+  );
+  expect(moving).toEqual(expect.arrayContaining(["doodle", "pen"]));
+});
+
 test("a string swings when struck and comes to rest", async ({ page: tab }) => {
-  await tab.goto("/diapason");
+  await tab.goto("/music");
   const string = tab.getByRole("button", { name: "string 6" });
   const line = string.locator("path");
   const rest = await line.getAttribute("d");
@@ -142,7 +158,7 @@ test("a string swings when struck and comes to rest", async ({ page: tab }) => {
 });
 
 test("the sketchpad takes a line and clears it", async ({ page: tab }) => {
-  await tab.goto("/inkwell");
+  await tab.goto("/teaching");
   const pad = tab.locator("#sketchpad");
   await pad.scrollIntoViewIfNeeded();
   const box = (await pad.boundingBox())!;
