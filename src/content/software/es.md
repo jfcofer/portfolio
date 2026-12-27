@@ -15,10 +15,14 @@ En ITSC trabajo en cosas muy distintas:
 
 Aquí no hay clientes, cifras ni capturas de pantalla. Ese trabajo les pertenece, así que solo lo describo en general.
 
+## En concursos
+
+Con el equipo MotoTrack fui [finalista de Bodega sin Fronteras](https://www.espol.edu.ec/en/noticias/cinco-grupos-estudiantes-espol-finalistas-desafio-bodegas-fronteras), un desafío de innovación organizado por i3lab, en la ESPOL, con la empresa Massline. Propusimos [SmartStock](https://github.com/jfcofer/massline-demo), una aplicación para encontrar y mover productos en una bodega con códigos QR.
+
+También fui finalista de INNOVAiLAB, el hackatón interuniversitario realizado en la UNEMI, donde los equipos tuvieron tres días para crear algo con inteligencia artificial.
+
 ## Por mi cuenta
 
-Diapasón, un afinador, viene de mi música. Inkwell, un cuaderno, viene de enseñar. Este sitio también es uno, y su código es público.
-
-También fui finalista en un concurso organizado por i3lab, en la ESPOL. Mi proyecto fue SmartStock, un prototipo que ayuda a encontrar y mover productos en una bodega con códigos QR.
+Diapasón, un afinador, viene de mi música. Inkwell, un cuaderno, viene de enseñar. Este sitio también es uno, y [su código es público](https://github.com/jfcofer/portfolio).
 
 Trabajo con agentes de programación de IA. Yo decido qué crear y por qué, y juzgo el resultado donde la gente lo va a usar: Diapasón, por ejemplo, con una guitarra real y un teléfono real.
