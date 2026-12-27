@@ -25,6 +25,13 @@ export const profiles = {
   LinkedIn: "https://www.linkedin.com/in/juan-fern%C3%A1ndez-804b16276",
 };
 
+/** For the desk: the whole person. */
+export const introduction: Localized = {
+  en: "I study computer science in Guayaquil, teach what I have learned, help with the music at church and build software for the people who have to use it.",
+  es: "Estudio Ciencias de la Computación en Guayaquil, enseño lo que he aprendido, ayudo con la música en la iglesia y hago software para quienes tienen que usarlo.",
+};
+
+/** For the CV: the work. */
 export const summary: Localized = {
   en: "I study computer science in Guayaquil, Ecuador, and build software for the people who have to use it: on a phone, at a desk or on a production floor.",
   es: "Estudio Ciencias de la Computación en Guayaquil, Ecuador, y hago software para quienes tienen que usarlo: en un teléfono, en un escritorio o en una planta de producción.",
@@ -34,7 +41,7 @@ export const roles: Role[] = [
   {
     title: { en: "Software developer", es: "Desarrollador de software" },
     place: "ITSC",
-    story: "itsc",
+    story: "software",
     start: "2025-02",
     summary: {
       en: "I work on the company's ERP, automate processes with n8n, and build mobile apps with Expo and desktop apps for weighing on the production floor.",
@@ -44,22 +51,22 @@ export const roles: Role[] = [
   {
     title: { en: "Teaching assistant", es: "Ayudante de docencia" },
     place: "ESPOL",
-    story: "espol",
+    story: "teaching",
     start: "2024-10",
     summary: {
-      en: "I give review classes and tutoring to students who need extra guidance.",
-      es: "Doy clases de refuerzo y tutorías a estudiantes que necesitan orientación adicional.",
+      en: "Two years in discrete mathematics, now in artificial intelligence. I give review classes and tutoring to students who need extra guidance.",
+      es: "Dos años en matemáticas discretas y ahora en inteligencia artificial. Doy clases de refuerzo y tutorías a estudiantes que necesitan orientación adicional.",
     },
   },
   {
     title: { en: "Research assistant", es: "Ayudante de investigación" },
     place: "ESPOL",
-    story: "espol",
+    story: "studies",
     start: "2024-05",
     end: "2025-01",
     summary: {
-      en: "I designed and maintained data network simulations, used to analyze traffic and improve networks.",
-      es: "Diseñé y mantuve simulaciones de redes de datos para analizar el tráfico y optimizar las redes.",
+      en: "I designed and maintained simulations of farm sensor networks, to detect faults and attacks.",
+      es: "Diseñé y mantuve simulaciones de redes de sensores agrícolas para detectar fallas y ataques.",
     },
   },
 ];
@@ -67,7 +74,7 @@ export const roles: Role[] = [
 export const projects = [
   {
     name: "Diapasón",
-    story: "diapason",
+    story: "music",
     url: "https://github.com/jfcofer/diapason-tuner-app",
     summary: {
       en: "An instrument tuner and metronome for Android, with the sound engine in Rust and the interface in Flutter. In development.",
@@ -76,10 +83,19 @@ export const projects = [
   },
   {
     name: "Inkwell",
-    story: "inkwell",
+    story: "teaching",
     summary: {
-      en: "An infinite sketchbook for Linux, for pen and keyboard. Planned.",
-      es: "Un cuaderno de dibujo infinito para Linux, para lápiz y teclado. Planificado.",
+      en: "An endless notebook for Linux, for teaching, ideas and drawing. Planned.",
+      es: "Un cuaderno sin fin para Linux, para enseñar, anotar ideas y dibujar. Planificado.",
+    },
+  },
+  {
+    name: "jfcofer.com",
+    story: "software",
+    url: "https://github.com/jfcofer/portfolio",
+    summary: {
+      en: "This site: static, drawn in vectors and usable without JavaScript.",
+      es: "Este sitio: estático, dibujado en vectores y utilizable sin JavaScript.",
     },
   },
 ] satisfies {

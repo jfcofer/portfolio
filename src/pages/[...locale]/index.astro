@@ -1,6 +1,6 @@
 ---
 import Desk from "../../components/desk/Desk.astro";
-import { email, profiles, summary } from "../../content/cv.ts";
+import { email, introduction, profiles } from "../../content/cv.ts";
 import { localePaths, path, strings } from "../../i18n/index.ts";
 import Page from "../../layouts/Page.astro";
 
@@ -14,17 +14,17 @@ const person = {
   mainEntity: {
     "@type": "Person",
     name: t.home.title,
-    description: summary[locale],
+    description: introduction[locale],
     url: Astro.site,
     sameAs: Object.values(profiles),
   },
 };
 ---
 
-<Page locale={locale} title={t.home.title} description={summary[locale]}>
+<Page locale={locale} title={t.home.title} description={introduction[locale]}>
   <div class="intro">
     <h1>{t.home.title}</h1>
-    <p>{summary[locale]}</p>
+    <p>{introduction[locale]}</p>
     <ul class="links">
       <li>
         <a class="main-action" href={`mailto:${email}`}>

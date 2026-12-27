@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-/** One file per story and language, such as `diapason/es.md`. */
+/** One file per story and language, such as `music/es.md`. */
 const story = defineCollection({
   loader: glob({ base: "./src/content", pattern: "*/*.md" }),
   schema: z.strictObject({

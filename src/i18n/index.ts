@@ -1,3 +1,5 @@
+import { stories } from "../content/stories.ts";
+
 export const locales = ["en", "es"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
@@ -45,7 +47,7 @@ export const strings: Record<Locale, Strings> = {
       toNight: "Switch to night",
       toDay: "Switch to day",
     },
-    story: { source: "Source code on GitHub", back: "Back to the desk" },
+    story: { source: "code on GitHub", back: "Back to the desk" },
     strings: {
       name: "Guitar strings",
       notes: ["E", "A", "D", "G", "B", "E"],
@@ -54,7 +56,7 @@ export const strings: Record<Locale, Strings> = {
     },
     sketchpad: {
       name: "A page to draw on",
-      hint: "This page is yours: draw on it. Nothing is saved or sent.",
+      hint: "Draw the little house without lifting the pen or repeating a line. Nothing is saved or sent.",
       clear: "Clear the page",
     },
     write: "Write to me",
@@ -87,7 +89,7 @@ export const strings: Record<Locale, Strings> = {
       toNight: "Cambiar a noche",
       toDay: "Cambiar a día",
     },
-    story: { source: "Código fuente en GitHub", back: "Volver al escritorio" },
+    story: { source: "código en GitHub", back: "Volver al escritorio" },
     strings: {
       name: "Cuerdas de guitarra",
       notes: ["Mi", "La", "Re", "Sol", "Si", "Mi"],
@@ -96,7 +98,7 @@ export const strings: Record<Locale, Strings> = {
     },
     sketchpad: {
       name: "Una página para dibujar",
-      hint: "Esta página es tuya: dibuja. Nada se guarda ni se envía.",
+      hint: "Dibuja la casita sin levantar el lápiz ni repetir una línea. Nada se guarda ni se envía.",
       clear: "Limpiar la página",
     },
     write: "Escríbeme",
@@ -120,9 +122,13 @@ export const strings: Record<Locale, Strings> = {
   },
 };
 
-/** Site-relative URL of a page in a language: path("es", "cv") is "/es/cv". */
+/** Site-relative URL of a page in a language: path("es", "music") is "/es/musica". */
 export function path(locale: Locale, page = ""): string {
-  const parts = [locale === defaultLocale ? "" : locale, page].filter(Boolean);
+  const slug = Object.entries(stories).find(([story]) => story === page)?.[1];
+  const parts = [
+    locale === defaultLocale ? "" : locale,
+    slug?.[locale] ?? page,
+  ].filter(Boolean);
   return `/${parts.join("/")}`;
 }
 

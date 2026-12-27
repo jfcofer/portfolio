@@ -25,12 +25,15 @@ try {
   const page = await context.newPage();
   for (const locale of locales) {
     await page.goto(site + path(locale), { waitUntil: "networkidle" });
-    // A preview is a picture: it needs nothing to click.
-    await page
-      .locator(".site-header, .links, #lamp-switch")
-      .evaluateAll((els) => {
-        for (const el of els as HTMLElement[]) el.style.visibility = "hidden";
-      });
+    // A shared link already shows the name, so its picture is the whole desk.
+    await page.evaluate(() => {
+      for (const el of document.querySelectorAll<HTMLElement>(
+        ".site-header, .intro, #lamp-switch",
+      ))
+        el.style.display = "none";
+      const { style, scrollHeight } = document.body;
+      style.zoom = String(innerHeight / scrollHeight);
+    });
     await page.screenshot({ path: join(dist, `${path(locale, "share")}.png`) });
 
     const cv = path(locale, "cv");

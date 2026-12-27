@@ -2,6 +2,7 @@
 type Point = { x: number; y: number; width: number; time: number };
 
 const pad = document.querySelector<SVGSVGElement>("#sketchpad");
+const sheet = document.querySelector<SVGGElement>("#sketchpad-ink");
 
 function outline(points: Point[]): string {
   const [first] = points;
@@ -28,7 +29,7 @@ function outline(points: Point[]): string {
   return `M${left.join("L")}L${right.reverse().join("L")}Z`;
 }
 
-if (pad) {
+if (pad && sheet) {
   let points: Point[] = [];
   let line: SVGPathElement | undefined;
 
@@ -44,8 +45,8 @@ if (pad) {
       return;
     }
     // Following the hand a little late takes the tremble out of a mouse.
-    const x = last.x + (raw.x - last.x) * 0.6;
-    const y = last.y + (raw.y - last.y) * 0.6;
+    const x = last.x + (raw.x - last.x) * 0.75;
+    const y = last.y + (raw.y - last.y) * 0.75;
     const moved = Math.hypot(x - last.x, y - last.y);
     if (moved < 0.8) return;
     const speed = moved / Math.max(1, event.timeStamp - last.time);
@@ -64,7 +65,7 @@ if (pad) {
     add(event);
     line = document.createElementNS("http://www.w3.org/2000/svg", "path");
     line.setAttribute("d", outline(points));
-    pad.append(line);
+    sheet.append(line);
   });
   pad.addEventListener("pointermove", (event) => {
     if (!line || !event.isPrimary) return;
@@ -77,5 +78,5 @@ if (pad) {
 
   document
     .querySelector("#sketchpad-clear")
-    ?.addEventListener("click", () => pad.replaceChildren());
+    ?.addEventListener("click", () => sheet.replaceChildren());
 }

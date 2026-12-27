@@ -45,3 +45,5 @@ if (button) {
 
 // The desk draws itself once per visit, not each time someone comes back to it.
 sessionStorage.setItem("arrived", "");
+await Promise.allSettled(document.getAnimations().map((a) => a.finished));
+root.dataset["arrived"] = "";

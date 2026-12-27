@@ -1,6 +1,6 @@
 ---
 import { loadStory } from "../../content/load-story.ts";
-import { stories } from "../../content/stories.ts";
+import { storyNames } from "../../content/stories.ts";
 import { path, strings, type Locale } from "../../i18n/index.ts";
 import Cross from "./Cross.astro";
 import Drawing from "./Drawing.astro";
@@ -13,7 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = strings[locale].home;
 const objects = await Promise.all(
-  stories.map(async (story) => ({
+  storyNames.map(async (story) => ({
     story,
     ...(await loadStory(story, locale)).data,
   })),
@@ -52,13 +52,12 @@ const objects = await Promise.all(
 
 <style>
   .desk {
-    --foot: 6.5rem;
     display: grid;
     grid-template:
       "altar altar" auto
-      "guitar laptop" auto
-      "sketchbook notebook" auto / 1fr 1fr;
-    gap: calc(2 * var(--space)) var(--space);
+      "music software" auto
+      "teaching studies" auto / 1fr 1fr;
+    gap: var(--space);
     margin-block: calc(2 * var(--space));
   }
 
@@ -129,38 +128,41 @@ const objects = await Promise.all(
 
   .object span {
     min-height: 2lh;
+    max-width: 14rem;
     color: var(--color-text);
     font-size: 1rem;
+    text-wrap: balance;
   }
 
-  .diapason {
-    grid-area: guitar;
+  .music {
+    grid-area: music;
   }
 
-  .diapason :global(svg) {
+  .music :global(svg) {
     width: 7.5rem;
   }
 
-  .itsc {
-    grid-area: laptop;
+  .software {
+    grid-area: software;
   }
 
-  .inkwell {
-    grid-area: sketchbook;
+  .teaching {
+    grid-area: teaching;
   }
 
-  .espol {
-    grid-area: notebook;
+  .studies {
+    grid-area: studies;
   }
 
+  /* Gathered: two objects behind the cross, two in front, and the cross between them all. */
   @media (width >= 48rem) {
     .desk {
+      --foot: 5.5rem;
       grid-template:
-        "guitar altar laptop" auto
-        "guitar altar laptop" var(--foot)
-        "sketchbook altar notebook" auto / 1fr 1.1fr 1fr;
-      row-gap: 0;
-      column-gap: calc(2 * var(--space));
+        "music altar software" auto
+        "music altar software" var(--foot)
+        "teaching altar studies" auto / 1fr minmax(0, 20rem) 1fr;
+      gap: 0;
     }
 
     .surface {
@@ -169,40 +171,33 @@ const objects = await Promise.all(
     }
 
     .altar {
-      grid-row: 1 / 3;
       align-self: end;
       width: 100%;
-      max-width: 21rem;
-      margin-block-end: 2.5rem;
+      margin-block-end: 5.5rem;
     }
 
-    .diapason :global(svg) {
-      width: 9rem;
+    .music :global(svg) {
+      width: 8rem;
     }
 
-    .itsc :global(svg) {
-      max-width: 19rem;
+    .software :global(svg) {
+      width: min(100%, 17rem);
     }
 
-    .inkwell,
-    .espol {
-      margin-block-start: calc(2 * var(--space));
-    }
-
-    .inkwell :global(svg),
-    .espol :global(svg) {
-      max-width: 18rem;
+    .teaching :global(svg),
+    .studies :global(svg) {
+      width: min(100%, 17.5rem);
     }
   }
 
-  /* Enough room for the lamp to rise beside the introduction. */
-  @media (width >= 68rem) {
+  /* Enough room for the scene to rise beside the introduction. */
+  @media (width >= 64rem) {
     .desk {
-      margin-block-start: -4rem;
+      margin-block-start: var(--space);
     }
 
-    .diapason :global(svg) {
-      width: 10rem;
+    .music :global(svg) {
+      width: 9rem;
     }
   }
 </style>
